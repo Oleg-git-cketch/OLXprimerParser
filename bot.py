@@ -4,6 +4,8 @@ from bs4 import BeautifulSoup
 import telebot
 import threading
 
+from soupsieve.util import lower
+
 bot = telebot.TeleBot('YOUR BOT TOKEN')
 
 
@@ -45,11 +47,11 @@ def scrape_olx(url, file_path='logi.txt'):
 
         with open(file_path, 'a', encoding='utf-8') as file:
             file.write(
-                "------------------------\n"
+                "━━━━━━━━━━━━━━━━━━━\n"
                 f"Название: {name_text}\n"
                 f"Цена: {price_text}\n"
                 f"Описание: {description}\n"
-                f"Ссылка: {full_link}"
+                f"Ссылка: {full_link}\n\n"
             )
 
 
@@ -74,7 +76,7 @@ def start(message):
 
 def url_ask(message):
     user_id = message.from_user.id
-    text = message.text
+    text = lower(message.text)
     bot.send_message(user_id, "Начинаю сбор данных, это займёт несколько секунд...")
 
     def background_task():
