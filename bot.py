@@ -65,7 +65,6 @@ def scrape_olx(url, file_path='logi.txt'):
     driver.quit()
 
 
-
 @bot.message_handler(commands=['analiz'])
 def start(message):
     user_id = message.from_user.id
@@ -89,4 +88,4 @@ def url_ask(message):
     threading.Thread(target=background_task).start()
 
 
-bot.polling()
+bot.polling(none_stop=True)
